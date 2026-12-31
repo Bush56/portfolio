@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bushra - Creative Web Developer & UI Designer</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Inter & Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
+ 
+  
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+  <!-- ================= AMBIENT CANVAS & BACKGROUND GLOWS ================= -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <canvas id="particleCanvas" class="w-full h-full opacity-40"></canvas>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-[128px]"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-[128px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-indigo-500/15 rounded-full blur-[128px]"></div>
+  </div>
+
+  <!-- ================= FLOATING GLASS NAVBAR ================= -->
+  <header class="fixed top-5 inset-x-0 z-50 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="glass-panel rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xl">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
+        B
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white font-heading">
+          <span class="text-cyan">Bushra</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-silverMuted">
+        <a href="#about" class="hover:text-cyan transition-colors">About</a>
+        <a href="#expertise" class="hover:text-cyan transition-colors">Expertise</a>
+        <a href="#portfolio" class="hover:text-cyan transition-colors">Portfolio</a>
+        <a href="#contact" class="hover:text-cyan transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Button & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 text-white transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-2 glass-panel rounded-2xl p-5 space-y-4 text-center">
+      <a href="#about" class="block text-sm text-slate-300 hover:text-cyan py-1">About</a>
+      <a href="#expertise" class="block text-sm text-slate-300 hover:text-cyan py-1">Expertise</a>
+      <a href="#portfolio" class="block text-sm text-slate-300 hover:text-cyan py-1">Portfolio</a>
+      <a href="#contact" class="block text-sm text-slate-300 hover:text-cyan py-1">Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-28">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-[85vh] flex items-center justify-center py-12 lg:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Intro Text -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+
+            <!-- Title & Bio -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white font-heading leading-tight">
+              Hi, I'm Bushra. 
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-500 text-3xl sm:text-5xl mt-2">
+                Creative Web Developer & UI Designer
+              </span>
+            </h1>
+
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+           <strong class="text-white"></strong>Architecting pixel-perfect, high-performance web applications, custom WordPress themes, e-commerce suites, and clean UI/UX design.
+            </p> 
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#portfolio" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-xl shadow-indigo-600/25 hover:shadow-cyan-500/30 hover:scale-105 transition-all">
+                View Portfolio <i class="fa-solid fa-arrow-down-long ml-2"></i>
+              </a>
+              <a href="#contact" class="px-6 py-3.5 rounded-xl font-semibold text-sm glass-panel text-slate-200 hover:text-white hover:border-indigo-500/50 transition-all">
+                Reach Me  <i class="fa-solid fa-map ml-2 text-indigo-400"></i>
+              </a>
+            </div>
+
+
+          </div>
+
+          <!-- Hero Graphic / Card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <!-- Background Glow Frame -->
+              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 to-cyan-400 opacity-30 blur-xl"></div>
+              
+              <div class="relative glass-card rounded-3xl p-6 space-y-6">
+                <div class="relative h-64 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+                  <img src="img/hero/bg-1.jpg" alt="Bushra Touseef (WPStylo)" class="w-full h-full object-cover" onerror="this.src='img/portfolio/bg-1.jpg'">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & EXPERTISE SECTION ================= -->
+    <section id="about" class="py-20 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold text-cyan tracking-widest uppercase">About WPStylo</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 font-heading">Passionate About Crafted Digital Solutions</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">Combining design aesthetic with clean, efficient code to deliver digital products that leave a lasting mark.</p>
+        </div>
+
+        <!-- Expertise Cards Grid -->
+        <div id="expertise" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Card 1 -->
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xl">
+              <i class="fa-brands fa-wordpress"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Custom WordPress</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Tailor-made Gutenberg blocks, custom theme engineering, Elementor optimization, and zero-bloat PHP architectures.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-600/20 text-cyan border border-cyan-500/30 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">UI/UX & Web Design</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">High-converting user interfaces, visual design systems, interactive prototypes, and accessible responsive layouts.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">E-Commerce & Fintech</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Seamless checkout funnels, secure payment gateways, WooCommerce customizations, and scalable product management.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-600/20 text-cyan border border-cyan-500/30 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Performance & SEO</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Speed optimization, 90+ Core Web Vitals targets, clean SEO structures, and robust security hardening.</p>
+          </div>
+          
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SHOWCASE SLIDER ================= -->
+    <section id="portfolio" class="py-20 relative bg-slate-900/30 border-y border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        <!-- Header & Category Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+          <div>
+            <span class="text-xs font-bold text-cyan tracking-widest uppercase">Featured Portfolio</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1 font-heading">Selected Projects</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="portfolioFilters">
+            <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-lg shadow-indigo-600/25">All Works</button>
+            <button data-filter="plugin" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-panel text-slate-300 hover:text-white hover:border-indigo-500/40">Plugins</button>
+            <button data-filter="elementor" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-panel text-slate-300 hover:text-white hover:border-indigo-500/40">Elementor</button>
+            <button data-filter="divi" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-panel text-slate-300 hover:text-white hover:border-indigo-500/40">Divi</button>
+            <button data-filter="custom" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-panel text-slate-300 hover:text-white hover:border-indigo-500/40">Custom Web</button>
+            <button data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-panel text-slate-300 hover:text-white hover:border-indigo-500/40">Designs</button>
+          </div>
+        </div>
+
+        <!-- Slider Track Container -->
+        <div class="relative group" id="sliderContainer">
+          
+          <div class="overflow-hidden rounded-2xl py-2" id="sliderViewport">
+            <div id="sliderTrack" class="slider-track flex gap-6">
+              <!-- Cards rendered dynamically via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <button id="prevBtn" class="absolute -left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white hover:bg-indigo-600 transition-all z-20 focus:outline-none border border-slate-700/80 disabled:opacity-30 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="nextBtn" class="absolute -right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white hover:bg-indigo-600 transition-all z-20 focus:outline-none border border-slate-700/80 disabled:opacity-30 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <!-- Slider Indicators -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 px-2">
+            <div class="w-full sm:w-1/3 h-1 bg-slate-800 rounded-full overflow-hidden">
+              <div id="sliderProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300 w-1/4"></div>
+            </div>
+            <div id="sliderDots" class="flex gap-2"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+ <!-- ================= INDEPENDENT PLATFORM SECTION (WPSTYLO) ================= -->
+    <section id="wpstylo" class="py-20 relative bg-slate-900/40 border-y border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        <div class="mb-10">
+          <span class="text-xs font-bold text-cyan tracking-widest uppercase">INDEPENDENT PLATFORM</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1 font-heading">Not just client work, I run my own.</h2>
+        </div>
+
+        <div class="glass-card rounded-3xl overflow-hidden border border-slate-800 grid grid-cols-1 lg:grid-cols-12 shadow-2xl bg-slate-900">
+          
+          <!-- Graphic / Branding Card (Left) -->
+          <div class="lg:col-span-6 bg-slate-950 p-8 sm:p-12 flex flex-col justify-between relative min-h-[380px] border-b lg:border-b-0 lg:border-r border-slate-800">
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              wpstylo.com
+            </div>
+
+            <!-- WS Monogram Graphic -->
+            <div class="my-auto py-8 text-center">
+              <div class="text-lg font-bold tracking-widest text-slate-400 uppercase mt-2 font-mono">
+                <img src="img/portfolio/wpstylo.webp" alt="wpstylo" />
+              </div>
+            </div>
+
+            <!-- Analytics Visual Placeholder -->
+            <div class="pt-6 border-t border-slate-900 flex items-end justify-between text-[11px] font-mono text-slate-500">
+              <span>Organic Traffic Growth</span>
+              <span class="text-cyan">Google Analytics + Search Console</span>
+            </div>
+          </div>
+
+          <!-- Description & Milestones (Right) -->
+          <div class="lg:col-span-6 p-8 sm:p-12 space-y-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <span class="text-xs font-bold text-cyan-500 font-mono tracking-wider uppercase">WPSTYLO.COM</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-heading">Founder, designer & sole developer of WPStylo</h3>
+              
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                An independent WordPress publication I designed and built from scratch and continue to manage end to end, from architecture to content to growth.
+              </p>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan font-bold">•</span>
+                  <span>Designed, developed, and independently manage the entire platform e.g. theme, hosting, structure, and content.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan font-bold">•</span>
+                  <span>Write and publish original WordPress tutorials, tips, and guides for the site's readers.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan font-bold">•</span>
+                  <span>Set up and monitor Google Analytics and Google Search Console to track organic growth and search performance.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan font-bold">•</span>
+                  <span>Configured Cloudflare CDN for site-wide speed and security.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan font-bold">•</span>
+                  <span>Grows readership through Pinterest and Instagram content distribution.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-slate-800/80">
+              <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">WordPress</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Google Analytics</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Search Console</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Cloudflare CDN</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Content Writing</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Pinterest</span>
+                <span class="px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Instagram</span>
+              </div>
+
+              <a href="https://wpstylo.com" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-slate-200 hover:text-cyan border-b border-slate-400 hover:border-cyan-400 pb-0.5 transition-all">
+                <span>Visit wpstylo.com</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Featured WordPress Plugin Sub-Card -->
+        <div class="mt-8 glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 bg-slate-900/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 text-[11px] font-mono font-semibold uppercase">
+              <i class="fa-brands fa-wordpress"></i> Published WordPress.org Plugin
+            </div>
+            <h4 class="text-xl font-bold text-white font-heading">Stylo Pickup Status Emails for WooCommerce</h4>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              An open-source WooCommerce extension created to handle local pickup status notifications, sending customized transactional pickup emails directly to customers upon order fulfillment.
+            </p>
+          </div>
+          <a href="https://wordpress.org/plugins/stylo-pickup-status-emails-woocommerce/" target="_blank" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white transition-all shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <span>View on WordPress.org</span>
+            <i class="fa-solid fa-external-link text-[10px]"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- ================= SKILLS & EXPERIENCE TIMELINE ================= -->
+    <section id="expertise" class="py-20 relative z-10 px-4">
+    <div class="max-w-6xl mx-auto space-y-12">
+      
+      <!-- Title -->
+      <div class="text-center space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan">Technical Proficiency</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Core Skills & Tech Stack</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm">
+          A breakdown of technical core competences, languages, CMS platforms, security tools, and modern workflows.
+        </p>
+      </div>
+
+      <!-- Top Proficiency Bars -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 border border-white/10 space-y-6">
+        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+          <i data-lucide="cpu" class="w-5 h-5 text-cyan"></i> Core Proficiency Metrics
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 font-mono text-sm">
+          <!-- Item 1 -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-slate-200">
+              <span>WordPress Development</span>
+              <span class="text-cyan font-bold">95%</span>
+            </div>
+            <div class="w-full bg-surfaceLight h-2.5 rounded-full overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-accent to-cyan h-full rounded-full" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-slate-200">
+              <span>Front-End Development</span>
+              <span class="text-cyan font-bold">90%</span>
+            </div>
+            <div class="w-full bg-surfaceLight h-2.5 rounded-full overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-accent to-cyan h-full rounded-full" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-slate-200">
+              <span>PHP & Back-End</span>
+              <span class="text-cyan font-bold">82%</span>
+            </div>
+            <div class="w-full bg-surfaceLight h-2.5 rounded-full overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-accent to-cyan h-full rounded-full" style="width: 82%;"></div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-slate-200">
+              <span>UI/UX & Design</span>
+              <span class="text-cyan font-bold">78%</span>
+            </div>
+            <div class="w-full bg-surfaceLight h-2.5 rounded-full overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-accent to-cyan h-full rounded-full" style="width: 78%;"></div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="space-y-2 md:col-span-2">
+            <div class="flex justify-between text-slate-200">
+              <span>Project Management</span>
+              <span class="text-cyan font-bold">72%</span>
+            </div>
+            <div class="w-full bg-surfaceLight h-2.5 rounded-full overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-accent to-cyan h-full rounded-full" style="width: 72%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Category 1 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-cyan font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="layout" class="w-4 h-4"></i> Front-End
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">HTML5</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">CSS3</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Bootstrap</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">jQuery</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Responsive Design</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-accent font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="layers" class="w-4 h-4"></i> CMS & WordPress
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Theme & Plugin Dev</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Elementor</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">DIVI</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">WPBakery</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Avada</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">ACF</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">BeTheme</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">WooCommerce</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Bricks Builder</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-cyan font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="server" class="w-4 h-4"></i> Back-End
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">PHP</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">PSD &rarr; Code</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Speed Optimization</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Git</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">REST API</span>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-accent font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> SEO & Security
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Rank Math</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Yoast SEO</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Google Analytics</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Search Console</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Cloudflare CDN</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Sucuri</span>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-cyan font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="figma" class="w-4 h-4"></i> Design & Prototyping
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Figma</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Photoshop</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Marvel</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">InVision</span>
+          </div>
+        </div>
+
+        <!-- Category 6 -->
+        <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 text-indigo-400 font-bold font-mono text-xs uppercase tracking-wider">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Process & AI Workflow
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Jira</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Trello</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-slate-300">Agile / Scrum</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-cyan font-mono border-cyan/30">Claude</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-cyan font-mono border-cyan/30">Cursor</span>
+            <span class="badge-chip px-3 py-1.5 rounded-lg text-cyan font-mono border-cyan/30">Gemini</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+    <!-- ================= TESTIMONIALS SECTION ================= -->
+
+    <!-- Contact Section -->
+  <section id="contact" class="py-20 relative z-10 px-4">
+    <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-12 border border-white/10 text-center space-y-8">
+      <div class="space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan">Let's Collaborate</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Have a Project in Mind?</h2>
+        <p class="text-slate-400 max-w-xl mx-auto text-sm">
+          Whether you need a full custom WooCommerce store, a high-converting landing page, or performance optimization.<br>
+          Let's build it right.
+        </p>
+      </div>
+
+     <!--  <div class="flex flex-wrap justify-center gap-6 pt-4 text-sm font-mono">
+        <a href="mailto:bushra@wpstylo.com" class="px-6 py-3 rounded-full bg-accent hover:bg-indigo-500 text-white font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4"></i> bushra@wpstylo.com
+        </a>
+        <a href="https://wpstylo.com" target="_blank" class="px-6 py-3 rounded-full glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2">
+          <i data-lucide="globe" class="w-4 h-4 text-cyan"></i> Visit WPStylo.com
+        </a>
+      </div> -->
+      <div class="flex flex-wrap justify-center gap-6 pt-4 text-sm font-mono">
+        <a href="https://www.linkedin.com/in/bushra-malik-1460042a/" class="px-6 py-2 border-dashed rounded-full text-sm glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2"><i class="fa-brands fa-linkedin"></i> Linkedin</a>
+        <a href="https://www.pinterest.com/wpstylo/" class="px-6 py-2 border-dashed rounded-full text-sm glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2"><i class="fa-brands fa-pinterest"></i> Pinterest </a>
+        <a href="https://profiles.wordpress.org/bushra234/" class="px-6 py-2 border-dashed rounded-full text-sm glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2"><i class="fa-brands fa-wordpress"></i> Wordpress.org </a>
+        <a href="https://github.com/bush56" class="px-6 py-2 border-dashed rounded-full text-sm glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2"><i class="fa-brands fa-github"></i> Github </a>
+        <a href="https://dribbble.com/bushramalik786" class="px-6 py-2 border-dashed rounded-full text-sm glass-card hover:bg-surfaceLight text-white transition-all flex items-center gap-2"><i class="fa-brands fa-dribbble"></i> Dribble </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none modal-backdrop bg-slate-950/80 backdrop-blur-md">
+    <div id="modalContainer" class="modal-content relative w-full max-w-4xl max-h-[90vh] glass-card bg-slate-900 rounded-3xl overflow-hidden flex flex-col scale-95 border border-slate-700/60 shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+        <div class="flex items-center gap-3">
+          <span id="modalCategory" class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">Category</span>
+          <span id="modalClient" class="text-xs text-silverMuted">Client</span>
+        </div>
+        <button id="closeModalBtn" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-rose-500/20 transition-all">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+        
+        <div class="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img id="modalImage" src="" alt="Project Title" class="w-full h-full object-cover">
+        </div>
+
+        <div>
+          <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-white font-heading">Project Title</h3>
+          <p id="modalSubtitle" class="text-slate-400 text-sm mt-1">Project Subtitle</p>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl glass-panel border border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold text-silverMuted uppercase tracking-wider block">My Role</span>
+            <span id="modalRole" class="text-xs font-semibold text-white">Lead Developer</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-silverMuted uppercase tracking-wider block">Stock & Assets</span>
+            <span id="modalStock" class="text-xs font-semibold text-white">Unsplash / Freepik</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-silverMuted uppercase tracking-wider block">Results Delivered</span>
+            <span id="modalResult" class="text-xs font-semibold text-cyan">+120% Performance Boost</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider text-indigo-400">Project Overview</h4>
+          <p id="modalDescription" class="text-slate-300 text-xs sm:text-sm leading-relaxed">Full narrative details regarding project scope, development hurdles solved, performance metrics optimized, and aesthetic frameworks implemented.</p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider text-indigo-400">Tech Stack & Tools</h4>
+          <div id="modalTechStack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/50 flex justify-end">
+        <button id="closeModalBottomBtn" class="px-5 py-2 rounded-xl text-xs font-semibold glass-panel text-slate-300 hover:text-white">Close Window</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MINIMAL FOOTER ================= -->
+  <footer class="py-8 border-t border-slate-800/80 bg-slate-950/80 text-center text-xs text-silverMuted">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center text-white font-bold text-xs">B</div>
+        <span class="font-bold text-white font-heading">Bushra</span>
+      </div>
+      <p>&copy; 2026 . All rights reserved.</p>
+      <div class="flex items-center space-x-4 text-white text-xs">
+        <p>created with ❤️</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
